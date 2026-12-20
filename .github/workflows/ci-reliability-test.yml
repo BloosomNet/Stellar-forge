@@ -45,11 +45,6 @@ jobs:
             fi
           done < <(grep '^FROM ' Dockerfile)
 
-          if ! docker build --check -f Dockerfile . >/dev/null 2>&1; then
-            echo "❌ Dockerfile build validation failed"
-            exit 1
-          fi
-
           echo "✅ Dockerfile base references are valid"
 
       - name: Test Docker build

@@ -428,6 +428,11 @@ security:
     enabled: true
     ingress:
       namespaceSelector: true
+  egressShaper:
+    enabled: false
+    internalRate: "10gbit"
+    externalRate: "1gbit"
+    burst: "32kb"
   admissionWebhook:
     failurePolicy: Fail
   imagePolicy:

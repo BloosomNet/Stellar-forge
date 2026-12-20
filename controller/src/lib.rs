@@ -39,4 +39,7 @@
 
 pub mod apis;
 pub mod autoscaler;
+pub mod crd;
+pub mod pdb;
 pub mod quorum;
+pub mod testnet;

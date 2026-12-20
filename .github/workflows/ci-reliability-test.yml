@@ -39,7 +39,7 @@ jobs:
 
           while IFS= read -r line; do
             image=$(awk '{print $2}' <<<"$line")
-            if [[ "$image" == "$BUILDPLATFORM" || -z "$image" ]]; then
+            if [[ -z "$image" || "$image" == *'$'* ]]; then
               echo "❌ Invalid FROM instruction: $line"
               exit 1
             fi

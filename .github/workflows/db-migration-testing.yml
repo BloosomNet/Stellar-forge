@@ -1,4 +1,8 @@
+# Tests database migrations for forward/rollback behavior and data integrity.
 name: Database Migration Testing
+
+permissions:
+  contents: read
 
 on:
   push:

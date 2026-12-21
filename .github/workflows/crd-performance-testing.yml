@@ -1,4 +1,8 @@
+# Benchmarks CRD operations and checks for performance regressions.
 name: CRD Performance Regression Testing
+
+permissions:
+  contents: read
 
 on:
   push:

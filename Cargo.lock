@@ -1267,6 +1267,7 @@ dependencies = [
  "kube",
  "libc",
  "reqwest",
+ "rustls-pemfile",
  "schemars",
  "serde",
  "serde_json",
@@ -1275,9 +1276,14 @@ dependencies = [
  "tempfile",
  "thiserror 1.0.69",
  "tokio",
+ "tokio-rustls",
  "toml",
+ "tower 0.5.3",
  "tracing",
  "tracing-subscriber",
+ "wasmtime",
+ "wasmtime-wasi",
+ "wat",
  "wiremock",
 ]
 

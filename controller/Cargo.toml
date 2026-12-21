@@ -57,10 +57,20 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 chrono = { version = "0.4", features = ["serde"] }
 ed25519-dalek = { version = "2", features = ["rand_core"] }
 sha2 = "0.10"
+wasmtime = { version = "24.0.7", optional = true }
+wasmtime-wasi = { version = "24.0.7", optional = true, features = ["preview1"] }
+tokio-rustls = { version = "0.26", optional = true }
+rustls-pemfile = { version = "2.2", optional = true }
 
 [features]
 default = ["kube-backend"]
 kube-backend = []
+webhook = [
+    "dep:wasmtime",
+    "dep:wasmtime-wasi",
+    "dep:tokio-rustls",
+    "dep:rustls-pemfile",
+]
 
 [dev-dependencies]
 tokio = { version = "1", features = ["full", "test-util"] }
@@ -70,4 +80,16 @@ base64 = "0.21"
 # Mock HTTP server for exercising the AWS EBS / GCP PD request round-trips
 # without a live cloud. Pinned to match the version used elsewhere in the repo.
 wiremock = "=0.6.5"
+tower = { version = "0.5", features = ["util"] }
+wat = "1.246"
+
+[[test]]
+name = "registry_policy_test"
+path = "tests/registry_policy_test.rs"
+required-features = ["webhook"]
+
+[[test]]
+name = "vault_injection_integration"
+path = "tests/vault_injection_integration.rs"
+required-features = ["webhook"]
 

@@ -23,8 +23,8 @@ on:
       - '.github/workflows/crd-performance-testing.yml'
 
 concurrency:
-  group: crd-perf-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   crd-performance-benchmark:

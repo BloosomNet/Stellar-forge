@@ -23,8 +23,8 @@ on:
       - "v*.*.*"
 
 concurrency:
-  group: conventional-commits-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read

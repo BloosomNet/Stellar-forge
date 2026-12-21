@@ -1,3 +1,4 @@
+
 # Runs a non-blocking kube-bench CIS compliance scan and uploads its report.
 name: Compliance Scan
 
